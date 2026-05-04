@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botanical Beats</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three":          "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/":  "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar">
+      <h1 class="logo">🌿 Botanical <span class="logo-sub">Beats</span></h1>
+
+      <section class="control-group">
+        <button id="btn-play" class="btn btn-primary">▶ Play</button>
+        <div class="btn-row">
+          <button id="btn-randomize" class="btn btn-secondary">⟳ Randomize</button>
+          <button id="btn-clear" class="btn btn-secondary">✕ Clear</button>
+        </div>
+        <button id="btn-glitch" class="btn btn-glitch">⚡ Glitch Storm</button>
+      </section>
+
+      <section class="control-group">
+        <label class="control-label">Tempo</label>
+        <div class="slider-row">
+          <input type="range" id="tempo-slider" min="40" max="200" value="90" step="1">
+          <span id="tempo-display" class="value-label">90 BPM</span>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <label class="control-label toggle-label">
+          <input type="checkbox" id="evolution-toggle" checked>
+          <span class="toggle-track"></span>
+          Evolution
+        </label>
+      </section>
+
+      <section class="control-group">
+        <label class="control-label">Plant Palette</label>
+        <div id="plant-palette">
+          <button class="plant-btn" data-type="bellflower" title="FM bell lead, melodic">
+            <span class="plant-emoji">🔔</span>
+            <span class="plant-dot" style="background:#a78bfa"></span>
+            <span class="plant-name">Bellflower</span>
+            <span class="plant-tag">bell lead</span>
+          </button>
+          <button class="plant-btn" data-type="bassroot" title="Resonant synth bass">
+            <span class="plant-emoji">🌿</span>
+            <span class="plant-dot" style="background:#34d399"></span>
+            <span class="plant-name">Bass Root</span>
+            <span class="plant-tag">synth bass</span>
+          </button>
+          <button class="plant-btn" data-type="cactus" title="Deep pitch-sweep kick">
+            <span class="plant-emoji">🌵</span>
+            <span class="plant-dot" style="background:#fb923c"></span>
+            <span class="plant-name">Cactus Drum</span>
+            <span class="plant-tag">kick drum</span>
+          </button>
+          <button class="plant-btn" data-type="mushroom" title="Snare drum">
+            <span class="plant-emoji">🍄</span>
+            <span class="plant-dot" style="background:#60a5fa"></span>
+            <span class="plant-name">Mushroom</span>
+            <span class="plant-tag">snare</span>
+          </button>
+          <button class="plant-btn" data-type="glitchweed" title="Hi-hat, open or closed">
+            <span class="plant-emoji">✨</span>
+            <span class="plant-dot" style="background:#06d6f5"></span>
+            <span class="plant-name">Glitchweed</span>
+            <span class="plant-tag">hi-hat</span>
+          </button>
+          <button class="plant-btn" data-type="boombulb" title="808 sub bass thump">
+            <span class="plant-emoji">💜</span>
+            <span class="plant-dot" style="background:#9333ea"></span>
+            <span class="plant-name">Boom Bulb</span>
+            <span class="plant-tag">808 sub</span>
+          </button>
+        </div>
+      </section>
+      <a href="blog.html" class="btn btn-blog">Read the Blog</a>
+    </aside>
+
+    <!-- Center: 3D Garden Canvas -->
+    <main id="garden-wrap">
+      <canvas id="garden-canvas"></canvas>
+      <div id="cycle-display">Cycle&nbsp;<span id="cycle-count">0</span></div>
+      <div id="drag-hint">Drag to orbit · Scroll to zoom</div>
+    </main>
+
+    <!-- Right: Info Panel -->
+    <aside id="info-panel">
+      <h2>How to Play</h2>
+      <ol class="instructions">
+        <li data-step="1"><span class="step-num">1</span><span class="step-icon">🌱</span>Select a plant from the palette</li>
+        <li data-step="2"><span class="step-num">2</span><span class="step-icon">🖱️</span>Click cells in the 3D garden</li>
+        <li data-step="3"><span class="step-num">3</span><span class="step-icon">▶️</span>Press Play to start the sequencer</li>
+        <li data-step="4"><span class="step-num">4</span><span class="step-icon">✂️</span>Click same plant type again to remove it</li>
+      </ol>
+
+      <h2>Plants</h2>
+      <ul class="legend">
+        <li data-type="bellflower">
+          <span class="plant-emoji">🔔</span>
+          <span class="dot bellflower"></span>
+          <div class="legend-info">
+            <strong>Bellflower</strong>
+            <span class="legend-desc">FM bell lead</span>
+          </div>
+        </li>
+        <li data-type="bassroot">
+          <span class="plant-emoji">🌿</span>
+          <span class="dot bassroot"></span>
+          <div class="legend-info">
+            <strong>Bass Root</strong>
+            <span class="legend-desc">Resonant synth bass</span>
+          </div>
+        </li>
+        <li data-type="cactus">
+          <span class="plant-emoji">🌵</span>
+          <span class="dot cactus"></span>
+          <div class="legend-info">
+            <strong>Cactus Drum</strong>
+            <span class="legend-desc">Pitch-sweep kick</span>
+          </div>
+        </li>
+        <li data-type="mushroom">
+          <span class="plant-emoji">🍄</span>
+          <span class="dot mushroom"></span>
+          <div class="legend-info">
+            <strong>Mushroom</strong>
+            <span class="legend-desc">Snare drum</span>
+          </div>
+        </li>
+        <li data-type="glitchweed">
+          <span class="plant-emoji">✨</span>
+          <span class="dot glitchweed"></span>
+          <div class="legend-info">
+            <strong>Glitchweed</strong>
+            <span class="legend-desc">Hi-hat, opens when mutated</span>
+          </div>
+        </li>
+        <li data-type="boombulb">
+          <span class="plant-emoji">💜</span>
+          <span class="dot boombulb"></span>
+          <div class="legend-info">
+            <strong>Boom Bulb</strong>
+            <span class="legend-desc">808 sub bass thump</span>
+          </div>
+        </li>
+      </ul>
+
+      <h2>Growth Stages</h2>
+      <ul class="stage-list">
+        <li>
+          <span class="stage-badge seedling">seed</span>
+          <div class="stage-detail">
+            <div class="stage-header">
+              <span class="stage-age">age 1–3</span>
+              <span class="stage-desc">quiet, short notes</span>
+            </div>
+            <div class="age-bar"><div class="age-fill seedling-fill"></div></div>
+          </div>
+        </li>
+        <li>
+          <span class="stage-badge young">young</span>
+          <div class="stage-detail">
+            <div class="stage-header">
+              <span class="stage-age">age 4–7</span>
+              <span class="stage-desc">fuller, longer decay</span>
+            </div>
+            <div class="age-bar"><div class="age-fill young-fill"></div></div>
+          </div>
+        </li>
+        <li>
+          <span class="stage-badge mature">mature</span>
+          <div class="stage-detail">
+            <div class="stage-header">
+              <span class="stage-age">age 8–10</span>
+              <span class="stage-desc">loudest, richest tone</span>
+            </div>
+            <div class="age-bar"><div class="age-fill mature-fill"></div></div>
+          </div>
+        </li>
+      </ul>
+
+      <h2>Evolution</h2>
+      <ul class="evo-list">
+        <li>Every <strong>cycle</strong> all plants age — they get <strong>louder</strong>, their notes <strong>last longer</strong>, and filters open up for a <strong>richer tone</strong></li>
+        <li>Empty cells with <strong>2+ plant neighbors</strong> may spawn a new plant of the same type as one of those neighbors</li>
+        <li><strong>Bellflowers</strong> surrounded by others grow more expressive</li>
+        <li><strong>Glitchweed</strong> mutates over time and may transform into another plant</li>
+        <li><strong>Boom Bulb</strong> resonates when next to a Bass Root</li>
+        <li>Plants die after reaching <strong>age 10</strong></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

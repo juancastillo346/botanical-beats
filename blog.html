@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botanical Beats — Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    :root {
+      --bg:      #dde8dd;
+      --panel:   #eaf2ea;
+      --border:  #a8c4a8;
+      --text:    #1a2e1e;
+      --muted:   #527058;
+      --accent:  #2e7a3a;
+      --green:   #279a4a;
+      --font:    'Inter', system-ui, sans-serif;
+      --mono:    'JetBrains Mono', 'SF Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 16px 80px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 24px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.80rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.35);
+      transition: all 0.16s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(46,122,58,0.08);
+    }
+
+    .blog-tag {
+      font-size: 0.68rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Article ── */
+    article {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .blog-header {
+      padding: 48px 0 36px;
+      margin-bottom: 48px;
+    }
+
+    .blog-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .blog-meta {
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Sections ── */
+    .blog-section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 0.62rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Code blocks ── */
+    .code-block {
+      margin: 28px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1a2922;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+
+    .code-label {
+      background: #141e17;
+      color: #5a8c62;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-bottom: 1px solid #1f2e23;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .code-label::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #279a4a;
+      box-shadow: 0 0 6px #279a4a;
+    }
+
+    .code-block pre {
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: #1a2420 !important;
+      padding: 20px !important;
+      overflow-x: auto;
+      font-size: 0.82rem !important;
+      line-height: 1.65 !important;
+    }
+
+    .code-block code {
+      font-family: var(--mono) !important;
+    }
+
+    .code-caption {
+      background: #141e17;
+      color: #4a7a52;
+      font-size: 0.74rem;
+      font-family: var(--mono);
+      padding: 10px 16px;
+      border-top: 1px solid #1f2e23;
+      line-height: 1.55;
+    }
+
+    /* ── Callout ── */
+    .callout {
+      background: rgba(46,122,58,0.07);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 24px 0;
+      font-size: 0.90rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .callout strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="back-link">← Back to Garden</a>
+    <span class="blog-tag">🌿 Botanical Beats</span>
+  </div>
+
+  <article>
+
+    <header class="blog-header">
+      <h1 class="blog-title">Botanical Beats Blog</h1>
+      <div class="blog-meta">Juan Castillo &nbsp;·&nbsp; April 26, 2026</div>
+    </header>
+
+    <!-- 1 -->
+    <section class="blog-section">
+      <h2 class="section-label">Design Goal</h2>
+      <p>
+        My first reaction when I hit Play was genuine happiness, because I got to watch the little character I had built run across the garden and bring the whole thing to life. What surprised me most was how immediately fun it felt, not just functional but playful. The goal from the start was to take cellular automata, something I had just discovered in this class, and push it further into something with real personality. I wanted to add depth to a concept I was still learning and make it feel less like a coding exercise and more like an actual instrument you could enjoy.
+      </p>
+    </section>
+
+    <!-- 2 -->
+    <section class="blog-section">
+      <h2 class="section-label">Making It Sequential</h2>
+      <p>
+        One of the things I am most proud of is that the evolution here never just collapses and dies the way my first cellular automata project did. This time I designed the rules so the garden keeps going. Plants age through stages, and new ones sprout from their neighbors. Making the sequencer sweep column by column instead of triggering the whole board at once was also a deliberate choice, and it changed everything. It turned the grid into something that feels like it is reading itself left to right, like a score unfolding in real time.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">app.js — advancePlayhead()</div>
+        <pre><code class="language-javascript">function advancePlayhead() {
+  triggerColumn(state.currentCol);
+  Garden3D.setPlayhead(state.currentCol);
+  state.currentCol = (state.currentCol + 1) % COLS;
+
+  if (state.currentCol === 0) {
+    state.cycleCount++;
+    if (state.evolutionEnabled) evolveGarden();
+  }
+}</code></pre>
+        <div class="code-caption">Each tick fires the current column, advances the playhead, and once it wraps back to column 0 it runs one full evolution step. This is what makes the garden feel like a left-to-right score rather than everything exploding at once.</div>
+      </div>
+
+      <p>
+        The cellular automata rules themselves were designed to keep things alive longer than I expected. Plants sprout into empty cells that have enough neighbors, and each type has its own behavior. Bellflowers enrich each other, and Glitchweed mutates over time and may transform into something new.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">app.js — evolveGarden() sprouting rule</div>
+        <pre><code class="language-javascript">} else {
+  // Empty cell: sprout if it has enough living neighbors
+  if (living.length >= 2 && Math.random() < 0.12) {
+    const picked = living[Math.floor(Math.random() * living.length)];
+    next[r][c] = { type: picked.type, age: 0, mutationLevel: 0 };
+  } else if (living.length === 1 && Math.random() < 0.04) {
+    next[r][c] = { type: living[0].type, age: 0, mutationLevel: 0 };
+  }
+}</code></pre>
+        <div class="code-caption">An empty cell with 2+ living neighbors has a 12% chance each evolution cycle to spawn a new plant of the same type as one of those neighbors. This is what keeps the garden regenerating instead of slowly dying out.</div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="blog-section">
+      <h2 class="section-label">Learning the 3D Library</h2>
+      <p>
+        The hardest part of the project was building the 3D plant visuals, because that was completely new territory for me. I had never worked with a 3D rendering library in the browser before, so there was a real learning curve just figuring out how to place objects in space and animate them correctly. It was slow at first, but once things started appearing on screen and the little character started moving around, it clicked. That moment made all the frustration worth it.
+      </p>
+
+      <div class="callout">
+        <strong>What I learned:</strong> Three.js treats everything as objects in a 3D scene. You create a geometry (the shape), attach a material (the look), combine them into a mesh, and add it to the scene. Once you get that mental model, placing plants on the grid becomes a matter of setting x, y, z coordinates.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="blog-section">
+      <h2 class="section-label">The Boom Bulb</h2>
+      <p>
+        Out of all six plant types, the one I feel best about is the Boom Bulb. It produces a deep 808-style sub-bass sweep, the kind of low heavy thud you feel in a club, and it was satisfying to get that weight right. The trick is layering a main sine wave that pitch-drops sharply with a second sine an octave below it, plus a tiny click transient at the front to give it physical impact.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">app.js — playBoomBulb()</div>
+        <pre><code class="language-javascript">function playBoomBulb(row, age, mutationLevel) {
+  const ctx  = AudioEngine.getCtx();
+  const now  = ctx.currentTime;
+
+  // Main body: sine sweeps down from ~155 Hz to 34 Hz
+  const osc = ctx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(155 + age * 4, now);
+  osc.frequency.exponentialRampToValueAtTime(34, now + 0.12);
+
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(0.92, now + 0.003);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + boomDecay);
+
+  // Sub-octave: reinforces the low end at half the frequency
+  const sub = ctx.createOscillator();
+  sub.type = 'sine';
+  sub.frequency.setValueAtTime((155 + age * 4) * 0.5, now);
+  sub.frequency.exponentialRampToValueAtTime(17, now + 0.16);
+}</code></pre>
+        <div class="code-caption">The pitch sweep (exponentialRampToValueAtTime) is what makes it feel like a kick drum instead of a flat tone. The sub oscillator at half the frequency adds the physical weight you feel rather than just hear. Age stretches the decay so older plants hit harder and longer.</div>
+      </div>
+
+      <p>
+        Every time it hits it feels grounded and physical in a way the other plants do not, and it gives the garden a sense of gravity that balances out the higher, lighter sounds from the Bellflowers and Glitchweed.
+      </p>
+    </section>
+
+    <!-- 5 -->
+    <section class="blog-section">
+      <h2 class="section-label">Pitch Lives in the Grid</h2>
+      <p>
+        One decision that shaped the entire sound of the project was mapping row position to pitch. Every plant looks up its frequency based on which row it sits in. Top rows play higher notes, bottom rows play lower notes, all pulled from a C major pentatonic scale spread across two octaves. This means the spatial layout of the garden is also the layout of the melody.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">app.js — rowToFreq()</div>
+        <pre><code class="language-javascript">// C major pentatonic — 10 notes across 2 octaves
+const SCALE_FREQS = [261.63, 293.66, 329.63, 392.00, 440.00,
+                     523.25, 587.33, 659.25, 783.99, 880.00];
+
+function rowToFreq(row) {
+  const idx = 9 - row;   // row 0 (top) → highest note
+  return SCALE_FREQS[Math.max(0, Math.min(9, idx))];
+}</code></pre>
+        <div class="code-caption">The pentatonic scale is forgiving. Any combination of notes from it sounds okay together, which means no matter how randomly you place plants, the result won't clash badly. That's why random gardens still sound musical.</div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="blog-section">
+      <h2 class="section-label">What Generative Music Actually Is</h2>
+      <p>
+        The biggest thing this project taught me is that generative music is not as distant or abstract as I used to think. Seeing it work in a game-like context, where your choices about where to plant something shape what you hear, made it feel accessible and genuinely exciting. Music does not have to be written note by note. It can emerge from a system you design and then set loose.
+      </p>
+      <p>
+        That idea applies to games too. A game world with plants and rules like these could generate its own ambient soundtrack that responds to what the player is doing, without any pre-written music at all.
+      </p>
+    </section>
+
+    <!-- 7 -->
+    <section class="blog-section">
+      <h2 class="section-label">What Still Feels Open</h2>
+      <p>
+        If I kept working on this, I would want to make the visuals much more impressive. The 3D garden already does a lot, but I know that real-time graphics can go so much further, and I am curious about what tools like Unity or similar engines could do with the same idea. I do not have that knowledge yet, but this project made me want to find out.
+      </p>
+    </section>
+
+    <!-- 8 -->
+    <section class="blog-section">
+      <h2 class="section-label">Takeaway</h2>
+      <p>
+        This class is probably going to be one of the most memorable ones I take. Botanical Beats was the project that pulled everything together: sound design, cellular automata, sequencing, and 3D graphics. It made it feel like something I actually built and actually enjoy. The biggest lesson was that when you combine a simple rule system with careful listening and a design that feels like play, the result is more than the sum of its parts. It starts to feel alive.
+      </p>
+    </section>
+
+  </article>
+
+  <script>hljs.highlightAll();</script>
+</body>
+</html>
